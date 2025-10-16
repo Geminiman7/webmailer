@@ -1,0 +1,10 @@
+Recipient,Status,Error
+﻿eng.reward@gmail.com,Failed,Socket error: 0x04: Host unreachable
+﻿eng.reward@gmail.com,Failed: 'utf8' is an invalid keyword argument for Compat32,2025-07-30 12:26:09
+﻿eng.reward@gmail.com,Failed: 'utf8' is an invalid keyword argument for Compat32,2025-07-30 12:31:34
+﻿eng.reward@gmail.com,Failed: MIMEText.__init__() got an unexpected keyword argument 'charset',2025-07-30 12:39:48
+﻿eng.reward@gmail.com,Failed: 'utf8' is an invalid keyword argument for Compat32,2025-07-30 12:45:25
+﻿eng.reward@gmail.com,Failed: 'utf8' is an invalid keyword argument for Compat32,2025-07-30 12:57:30
+﻿eng.reward@gmail.com,Success,2025-07-30 13:03:04
+﻿eng.reward@gmail.com,Success,2025-07-30 13:52:59
+﻿eng.reward@gmail.com,"Failed: [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond",2025-07-30 13:58:13

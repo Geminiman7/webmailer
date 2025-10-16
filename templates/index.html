@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bulk Email Sender</title>
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 40px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .quill-box {
+      height: 200px;
+      margin-top: 5px;
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #047391;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #035e74;
+    }
+    .status-panel {
+      margin-top: 30px;
+      padding: 15px;
+      background: #eef8fa;
+      border-left: 5px solid #047391;
+    }
+    .log-btn {
+      display: inline-block;
+      margin-top: 15px;
+      background: #146856;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .log-btn:hover {
+      background: #0f5448;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 8px;
+      border: 1px solid #ddd;
+    }
+    th {
+      background: #047391;
+      color: white;
+    }
+    .error {
+      color: red;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Bulk Email Sender</h2>
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+    <form action="/send-emails" method="post" enctype="multipart/form-data" onsubmit="return beforeSubmit()">
+      <label>Subject:</label>
+      <input type="text" name="subject" required>
+
+      <label>Body:</label>
+      <div id="editor" class="quill-box"></div>
+      <input type="hidden" name="body_html" id="body-html">
+      <input type="hidden" name="body_text" id="body-text">
+
+      <label>Recipient CSV File:</label>
+      <input type="file" name="csv" accept=".csv" required>
+
+      <label>Attachment (Optional):</label>
+      <input type="file" name="attachment">
+
+      <button type="submit" class="btn">Send Emails</button>
+    </form>
+
+    {% if results %}
+    <div class="status-panel">
+      <h3>Status Report</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Recipient</th>
+            <th>Status</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in results %}
+          <tr>
+            <td>{{ r.recipient }}</td>
+            <td>{{ r.status }}</td>
+            <td>{{ r.timestamp }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <a href="/download-log" class="log-btn">Download Log CSV</a>
+    </div>
+    {% endif %}
+  </div>
+
+  <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+  <script>
+    var quill = new Quill('#editor', { theme: 'snow' });
+
+    function stripHTMLTags(html) {
+      var tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || "";
+    }
